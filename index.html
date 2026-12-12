@@ -1,0 +1,861 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>NeuroPersonal</title>
+<link rel="icon" href="docs/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="docs/favicon-32.png">
+<link rel="apple-touch-icon" href="docs/apple-touch-icon.png">
+<meta name="claude:search" content="Лендинг агентства цифровых сотрудников NeuroPersonal. Тёмный премиальный сайт о персональных AI-помощниках и цифровых сотрудниках: процесс работы, уровни автономности L1–L5 и три продукта. Посетитель изучает услуги и находит контакты в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: тёмный премиум-лендинг. Фон глубокий синий, акцент неоновый зелёный,
+     карточки с мягкой подсветкой и 3D-наклоном, уровни L1–L5 как шкала прогрессии. */
+  :root {
+    color-scheme: dark;
+    --bg: #091D2C;
+    --bg-2: #0B2233;
+    --bg-3: #0E2A3E;
+    --fg: #F1F5F9;
+    --muted: #8CA3B8;
+    --accent: #48DBA5;
+    --accent-2: #5EE8B4;
+    --secondary: #26A69A;
+    --line: rgba(241, 245, 249, 0.09);
+    --line-accent: rgba(72, 219, 165, 0.32);
+    --glow: rgba(72, 219, 165, 0.16);
+    --font-display: 'Unbounded', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  section { scroll-margin-top: 84px; }
+
+  /* ---------- Типографика ---------- */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 { font-size: clamp(2.1rem, 5.5vw, 3.7rem); }
+  h2 { font-size: clamp(1.9rem, 3.9vw, 2.7rem); }
+  h3 { font-size: clamp(1.2rem, 2.3vw, 1.5rem); }
+  p { margin: 0; color: var(--muted); }
+  .lead { font-size: clamp(1.1rem, 1.8vw, 1.32rem); }
+  strong { color: var(--fg); font-weight: 600; }
+
+  .accent { color: var(--accent); }
+  .grad {
+    background: linear-gradient(92deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ---------- Кнопки и чипы ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #06231A;
+    box-shadow: 0 8px 30px rgba(72, 219, 165, 0.25);
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--line-accent); color: var(--accent); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: var(--fg);
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(241, 245, 249, 0.03);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .chip:hover { transform: translateY(-2px); }
+
+  /* ---------- Шапка ---------- */
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 9;
+    background: rgba(9, 29, 44, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 64px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--fg);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .logo .dot { color: var(--accent); }
+  .logo-img { height: 42px; width: auto; display: block; mix-blend-mode: lighten; }
+  .nav-links { display: flex; align-items: center; gap: 1.6rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.98rem;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
+  .burger {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--fg);
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 0;
+    background: var(--bg);
+  }
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1672 / 941;
+    max-height: 740px;
+    overflow: hidden;
+  }
+  .hero-banner > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 47%;
+    display: block;
+  }
+  /* Левая часть картинки в тени под текстом; правая — без изменений */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(9, 29, 44, 0.94) 0%,
+      rgba(9, 29, 44, 0.9) 30%,
+      rgba(9, 29, 44, 0.62) 48%,
+      rgba(9, 29, 44, 0.2) 66%,
+      rgba(9, 29, 44, 0) 80%);
+  }
+  .hero-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-block: clamp(2rem, 5.5vh, 3.75rem);
+    padding-inline: max(calc((100% - 1120px) / 2), max(16px, env(safe-area-inset-left, 0px)));
+  }
+  .hero-copy { max-width: 600px; }
+  .hero .eyebrow,
+  .hero h1,
+  .hero .tagline,
+  .hero .sub { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+  .hero h1 { margin: 1.1rem 0 0.9rem; }
+  @media (max-width: 760px) {
+    .hero-banner { aspect-ratio: auto; min-height: 600px; max-height: none; }
+    .hero-overlay {
+      background: linear-gradient(180deg,
+        rgba(9, 29, 44, 0.9) 0%,
+        rgba(9, 29, 44, 0.8) 55%,
+        rgba(9, 29, 44, 0.92) 100%);
+    }
+    .hero-content {
+      justify-content: center;
+      padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    }
+  }
+  .hero .tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3vw, 2.2rem);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+  .hero .sub { max-width: 60ch; margin-bottom: 1.6rem; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+
+  /* ---------- Секции ---------- */
+  .section { padding: 2.75rem 0; }
+  .section-head { max-width: 780px; margin-bottom: 1.75rem; }
+  .section-head h2 { margin: 0.8rem 0 0.9rem; }
+
+  /* ---------- Манифест ---------- */
+  .manifest-statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--fg);
+    max-width: 26ch;
+    margin: 0;
+  }
+  .manifest-statement .dim { color: var(--muted); }
+
+  /* ---------- Процесс ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .step {
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.6;
+  }
+  .step .num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .step h3 { margin: 1rem 0 0.6rem; }
+  .step .goal { margin-top: 1rem; font-size: 1rem; }
+  .step .goal strong { color: var(--accent); }
+
+  /* ---------- Метод (проектирование) ---------- */
+  .method { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: start; }
+  .method-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .method-list li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    font-size: 1.02rem;
+    color: var(--fg);
+    min-width: 0;
+  }
+  .method-list li::before {
+    content: "";
+    flex: none;
+    width: 8px; height: 8px;
+    margin-top: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .method-aside { position: sticky; top: 96px; }
+
+  /* ---------- Уровни L1–L5 ---------- */
+  .levels-scale {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+  .level {
+    padding: 1.5rem 1.2rem;
+    border-right: 1px solid var(--line);
+    min-width: 0;
+  }
+  .level:last-child { border-right: 0; }
+  .level .badge {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: rgba(72, 219, 165, 0.1);
+    border: 1px solid var(--line-accent);
+    border-radius: 8px;
+    padding: 0.22rem 0.55rem;
+    display: inline-block;
+    margin-bottom: 0.9rem;
+  }
+  .level h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .level p { font-size: 0.98rem; }
+  .levels-note {
+    margin-top: 1.2rem;
+    padding: 1.15rem 1.35rem;
+    border-left: 2px solid var(--accent);
+    background: rgba(72, 219, 165, 0.05);
+    border-radius: 0 12px 12px 0;
+    font-size: 1.05rem;
+  }
+
+  /* ---------- Продукты ---------- */
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
+  .product {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.7rem;
+    min-width: 0;
+    transition: border-color 0.2s ease;
+  }
+  .product:hover { border-color: var(--line-accent); }
+  .product .tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+  .product h3 { margin: 0.8rem 0 0.4rem; }
+  .product .pitch { font-size: 1.05rem; color: var(--fg); margin-bottom: 1.1rem; }
+  .product .block { margin-bottom: 0.9rem; }
+  .product .block b {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .product .block p { font-size: 1rem; }
+  .product ul { list-style: none; margin: 0; padding: 0; }
+  .product ul li {
+    position: relative;
+    padding-left: 1.2rem;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+    color: var(--fg);
+  }
+  .product ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .product .result {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+    color: var(--fg);
+  }
+  .product .result b { color: var(--accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.12em; }
+
+  /* ---------- Контакты ---------- */
+  .contact-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, var(--glow), transparent 70%);
+    pointer-events: none;
+  }
+  .qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    border: 1px dashed var(--line-accent);
+    border-radius: 14px;
+    background: rgba(241, 245, 249, 0.02);
+    text-align: center;
+  }
+  .qr-glyph {
+    width: 96px; height: 96px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    border-radius: 10px;
+    background: rgba(72, 219, 165, 0.06);
+    border: 1px solid var(--line-accent);
+  }
+  .copy-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .handle {
+    font-family: var(--font-mono);
+    font-size: 1.02rem;
+    color: var(--fg);
+    background: rgba(241, 245, 249, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    user-select: all;
+  }
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--line-accent); }
+
+  /* ---------- 3D-наклон ---------- */
+  .tilt {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 0 3rem;
+    margin-top: 1.5rem;
+  }
+  .foot { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .foot small { color: var(--muted); font-size: 0.9rem; }
+  .foot-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .foot-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  .foot-links a:hover { color: var(--fg); }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr; }
+    .products { grid-template-columns: 1fr; }
+    .method { grid-template-columns: 1fr; gap: 1.5rem; }
+    .method-aside { position: static; }
+    .contact-card { grid-template-columns: 1fr; }
+    .levels-scale { grid-template-columns: 1fr; }
+    .level { border-right: 0; border-bottom: 1px solid var(--line); }
+    .level:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    .method-list { grid-template-columns: 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .burger { display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 64px; left: 0; right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 1rem max(16px, env(safe-area-inset-right, 0px)) 1.4rem max(16px, env(safe-area-inset-left, 0px));
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+    .section { padding: 2rem 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+    .tilt { will-change: auto; }
+  }
+</style>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="NeuroPersonal — на главную"><img class="logo-img" src="docs/logo.png" alt="NeuroPersonal"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#products">Продукты</a>
+      <a href="#process">Процесс</a>
+      <a href="#method">Методология</a>
+      <a href="#levels">Уровни</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-banner">
+      <img src="docs/NeuroPersonal2.png" alt="Цифровые сотрудники NeuroPersonal">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1>Агентство<br><span class="grad">цифровых сотрудников</span></h1>
+          <div class="tagline">Расширяйте бизнес, <span class="accent">а не штат.</span></div>
+          <p class="sub lead">Создаём и внедряем персональных AI-помощников и цифровых сотрудников, которые берут на себя рутину, освобождают время руководителей и повышают производительность бизнеса.</p>
+          <div class="chips">
+            <a class="chip" href="#products">ИИ-ассистенты</a>
+            <a class="chip" href="#products">Цифровые сотрудники</a>
+            <a class="chip" href="#products">Автоматизация бизнеса</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Продукты</div>
+        <h2>Три формата цифровых сотрудников</h2>
+        <p>От личного помощника до корпоративной службы знаний — под конкретную задачу вашего бизнеса.</p>
+      </div>
+      <div class="products">
+        <article class="product tilt">
+          <span class="tag">ИИ-ассистенты</span>
+          <h3>Персональный ИИ-ассистент</h3>
+          <p class="pitch">Личный помощник предпринимателя. Освободите голову для действительно важных решений.</p>
+          <div class="block">
+            <b>Проблема</b>
+            <p>Десятки встреч, звонков, сообщений и задач. Информация разбросана по приложениям, важные дела забываются.</p>
+          </div>
+          <div class="block">
+            <b>Решение</b>
+            <p>Цифровой помощник в вашем Telegram, который хранит контекст, организует дела и помогает управлять временем.</p>
+          </div>
+          <div class="block">
+            <b>Что умеет</b>
+            <ul>
+              <li>Запоминает факты и договорённости</li>
+              <li>Принимает голосовые, фото и документы</li>
+              <li>Ведёт календарь и список задач</li>
+              <li>Напоминает о встречах и обещаниях</li>
+              <li>Готовит сводки перед переговорами</li>
+              <li>Планирует поездки и учитывает расходы</li>
+            </ul>
+          </div>
+          <div class="result"><b>Результат:</b> меньше информационного хаоса, больше времени на жизнь и бизнес.</div>
+        </article>
+
+        <article class="product tilt">
+          <span class="tag">Цифровой сотрудник</span>
+          <h3>Корпоративный эксперт</h3>
+          <p class="pitch">Вся экспертиза компании в одном диалоге.</p>
+          <div class="block">
+            <b>Проблема</b>
+            <p>Знания хранятся в головах, переписках и папках. При увольнении специалиста часть экспертизы теряется.</p>
+          </div>
+          <div class="block">
+            <b>Решение</b>
+            <p>Единый интеллектуальный помощник, работающий с корпоративной базой знаний.</p>
+          </div>
+          <div class="block">
+            <b>Что умеет</b>
+            <ul>
+              <li>Отвечает на вопросы сотрудников</li>
+              <li>Ищет информацию в документах</li>
+              <li>Объясняет внутренние регламенты</li>
+              <li>Помогает обучать новичков</li>
+              <li>Находит инструкции и шаблоны</li>
+              <li>Анализирует корпоративные документы</li>
+              <li>Сохраняет накопленную экспертизу</li>
+            </ul>
+          </div>
+          <div class="result"><b>Результат:</b> меньше отвлечений опытных сотрудников и быстрее адаптация новых.</div>
+        </article>
+        <article class="product tilt">
+          <span class="tag">Автоматизация бизнеса</span>
+          <h3>Цифровая служба поддержки</h3>
+          <p class="pitch">Клиентам больше не нужно ждать ответа.</p>
+          <div class="block">
+            <b>Проблема</b>
+            <p>Сотрудники ежедневно отвечают на одинаковые вопросы, а клиенты раздражаются из-за ожидания.</p>
+          </div>
+          <div class="block">
+            <b>Решение</b>
+            <p>Интеллектуальная служба поддержки, обученная на базе знаний вашей компании.</p>
+          </div>
+          <div class="block">
+            <b>Что умеет</b>
+            <ul>
+              <li>Отвечает на типовые вопросы</li>
+              <li>Консультирует по товарам и услугам</li>
+              <li>Проверяет статус заказа</li>
+              <li>Решает стандартные проблемы</li>
+              <li>Принимает обращения и жалобы</li>
+              <li>Передаёт сложные случаи специалистам</li>
+              <li>Анализирует причины недовольства</li>
+            </ul>
+          </div>
+          <div class="result"><b>Результат:</b> ниже нагрузка на персонал и выше скорость обслуживания.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Как мы работаем</div>
+        <h2>Процесс взаимодействия</h2>
+        <p>Три шага от первого аудита до постоянной цифровой командым.</p>
+      </div>
+      <div class="steps">
+        <article class="step tilt">
+          <span class="num">01</span>
+          <h3>AI-аудит процессов</h3>
+          <p>Анализируем бизнес и даём конкретные рекомендации, где внедрение ИИ даст наибольший эффект.</p>
+          <p class="goal"><strong>Цель:</strong> понять, где ИИ даст эффект, и выбрать 1–2 приоритетных цифровых сотрудника.</p>
+        </article>
+        <article class="step tilt">
+          <span class="num">02</span>
+          <h3>Работающий цифровой сотрудник</h3>
+          <p>Создаём цифрового сотрудника для одного согласованного процесса — обученного и готового к работе.</p>
+          <p class="goal"><strong>Цель:</strong> сократить время ручной работы, количество ошибок и операционные затраты.</p>
+        </article>
+        <article class="step tilt">
+          <span class="num">03</span>
+          <h3>Цифровая команда</h3>
+          <p>Расширяем штат цифровых сотрудников, обеспечиваем стабильную работу и развитие.</p>
+          <p class="goal"><strong>Цель:</strong> сопровождение и развитие цифровой команды.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap method">
+      <div class="method-aside">
+        <div class="eyebrow">Методология</div>
+        <h2>Сотрудник начинается с должностной инструкции</h2>
+        <p style="margin-top:1rem;">Прежде чем внедрять ИИ, мы определяем, какую работу он должен выполнять, какими знаниями обладать, какие решения принимать и за какой результат отвечать. Так появляется персональная должностная инструкция цифрового сотрудника.</p>
+        <p style="margin-top:1rem;"><strong>Сначала проектируем. Затем создаём, обучаем и выводим на работу.</strong></p>
+      </div>
+      <ul class="method-list">
+        <li>Чёткое описание цифровой должности</li>
+        <li>Перечень функций и обязанностей</li>
+        <li>Требования к знаниям и компетенциям</li>
+        <li>Рабочие сценарии и регламенты</li>
+        <li>Перечень необходимых интеграций</li>
+        <li>Границы полномочий и самостоятельности</li>
+        <li>Критерии эффективности и контроля</li>
+        <li>Основа для технического задания и оценки стоимости</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="levels">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Уровни автономности</div>
+        <h2>Пять уровней самостоятельности сотрудника</h2>
+        <p>От консультанта до координатора. Уровень определяет, насколько цифровой сотрудник действует сам.</p>
+      </div>
+      <div class="levels-scale">
+        <article class="level tilt">
+          <span class="badge">L1</span>
+          <h3>Консультант</h3>
+          <p>Отвечает на вопросы и предоставляет информацию.</p>
+        </article>
+        <article class="level tilt">
+          <span class="badge">L2</span>
+          <h3>Ассистент</h3>
+          <p>Готовит документы, рекомендации и решения по запросу человека.</p>
+        </article>
+        <article class="level tilt">
+          <span class="badge">L3</span>
+          <h3>Исполнитель</h3>
+          <p>Выполняет утверждённые операции в бизнес-системах.</p>
+        </article>
+        <article class="level tilt">
+          <span class="badge">L4</span>
+          <h3>Автономный сотрудник</h3>
+          <p>Самостоятельно выполняет рабочие сценарии в пределах полномочий.</p>
+        </article>
+        <article class="level tilt">
+          <span class="badge">L5</span>
+          <h3>Цифровой координатор</h3>
+          <p>Координирует работу нескольких ИИ-агентов и бизнес-процессов.</p>
+        </article>
+      </div>
+      <div class="levels-note">
+        Уровень автономности <strong>закрепляется в должностной инструкции</strong>. Технические права доступа реально обеспечивают установленные ограничения — а не только описывают их в промпте.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-card tilt">
+        <div>
+          <div class="eyebrow">Контакты</div>
+          <h2 style="margin:0.8rem 0 0.9rem;">Как связаться</h2>
+          <p class="lead">Напишите нам в Telegram — расскажем, где ИИ даст вашему бизнесу наибольший эффект, и подберём первый цифровой процесс.</p>
+          <div class="copy-row" style="margin-top:1.4rem;">
+            <span class="handle" id="handle">@neuropersonal</span>
+            <button class="copy-btn" id="copyBtn" data-copy="@neuropersonal">Скопировать</button>
+          </div>
+        </div>
+        <div class="qr-box">
+          <div class="qr-glyph">QR · TG</div>
+          <p style="font-size:0.9rem;">QR-код Telegram<br><span style="color:var(--muted);">место под код</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top" aria-label="NeuroPersonal — на главную"><img class="logo-img" src="docs/logo.png" alt="NeuroPersonal"></a>
+    <div class="foot-links">
+      <a href="#products">Продукты</a>
+      <a href="#process">Процесс</a>
+      <a href="#levels">Уровни</a>
+      <a href="#contact">Контакты</a>
+    </div>
+    <small>© 2026 neuropersonal.ru — агентство цифровых сотрудников</small>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var burger = document.getElementById('burger');
+    var nav = document.getElementById('navLinks');
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+
+    var copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = copyBtn.getAttribute('data-copy') || '';
+        function done() {
+          copyBtn.textContent = 'Скопировано';
+          setTimeout(function () { copyBtn.textContent = 'Скопировать'; }, 1500);
+        }
+        function selectFallback() {
+          var handle = document.getElementById('handle');
+          if (!handle) return;
+          var range = document.createRange();
+          range.selectNodeContents(handle);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { selectFallback(); done(); });
+        } else {
+          selectFallback(); done();
+        }
+      });
+    }
+
+    // 3D-наклон карточек при наведении
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      document.querySelectorAll('.tilt').forEach(function (el) {
+        el.addEventListener('mousemove', function (e) {
+          var r = el.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = 'perspective(900px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 7).toFixed(2) + 'deg) translateY(-4px)';
+          el.style.boxShadow = '0 28px 70px rgba(0, 0, 0, 0.45)';
+        });
+        el.addEventListener('mouseleave', function () {
+          el.style.transform = '';
+          el.style.boxShadow = '';
+        });
+      });
+    }
+  })();
+</script>
