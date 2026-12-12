@@ -464,17 +464,12 @@
     background: rgba(241, 245, 249, 0.02);
     text-align: center;
   }
-  .qr-glyph {
-    width: 96px; height: 96px;
-    display: grid;
-    place-items: center;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
+  .qr-img {
+    display: block;
+    width: 170px;
+    height: auto;
     border-radius: 10px;
-    background: rgba(72, 219, 165, 0.06);
-    border: 1px solid var(--line-accent);
+    background: #fff;
   }
   .copy-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
   .handle {
@@ -782,8 +777,10 @@
           </div>
         </div>
         <div class="qr-box">
-          <div class="qr-glyph">QR · TG</div>
-          <p style="font-size:0.9rem;">QR-код Telegram<br><span style="color:var(--muted);">место под код</span></p>
+          <a href="https://t.me/neuropersonal" target="_blank" rel="noopener">
+            <img class="qr-img" src="docs/telega.png" alt="QR-код Telegram NeuroPersonal">
+          </a>
+          <p style="font-size:0.9rem;">Наведите камеру телефона,<br><span style="color:var(--muted);">чтобы написать в Telegram</span></p>
         </div>
       </div>
     </div>
