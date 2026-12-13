@@ -4,6 +4,9 @@
 # Node
 node_modules/
 
+# Local-only assets (site serves from public/ instead)
+docs/
+
 # OS / editor
 .DS_Store
 Thumbs.db
