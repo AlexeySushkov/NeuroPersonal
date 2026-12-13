@@ -537,6 +537,24 @@
     will-change: transform;
   }
 
+  /* ---------- Появление при прокрутке ---------- */
+  /* translate, а не transform — чтобы не конфликтовать с 3D-наклоном карточек.
+     Без JS (.js на <html>) контент остаётся видимым. */
+  .js .reveal {
+    opacity: 0;
+    translate: 0 22px;
+    transition:
+      opacity 0.7s ease var(--rd, 0s),
+      translate 0.7s ease var(--rd, 0s),
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.2s ease;
+  }
+  .js .reveal.in {
+    opacity: 1;
+    translate: 0 0;
+  }
+
   /* ---------- Подвал ---------- */
   footer {
     border-top: 1px solid var(--line);
@@ -583,8 +601,10 @@
     * { transition: none !important; }
     .tilt { will-change: auto; }
     .hero-pulse { display: none; }
+    .js .reveal { opacity: 1; translate: none; }
   }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 
 <header>
   <div class="wrap nav">
@@ -629,7 +649,7 @@
       </svg>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <h1>Агентство<br><span class="grad">цифровых сотрудников</span></h1>
           <div class="tagline">Расширяйте бизнес, <span class="accent">а не штат.</span></div>
           <p class="sub lead">Создаём и внедряем персональных AI-помощников и цифровых сотрудников, которые берут на себя рутину, освобождают время руководителей и повышают производительность бизнеса.</p>
@@ -645,13 +665,13 @@
 
   <section class="section" id="products">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Продукты</div>
         <h2>Три формата цифровых сотрудников</h2>
         <p>От личного помощника до корпоративной службы знаний — под конкретную задачу вашего бизнеса.</p>
       </div>
       <div class="products">
-        <article class="product tilt">
+        <article class="product tilt reveal">
           <span class="tag">ИИ-ассистенты</span>
           <h3>Персональный ИИ-ассистент</h3>
           <p class="pitch">Личный помощник предпринимателя. Освободите голову для действительно важных решений.</p>
@@ -677,7 +697,7 @@
           <div class="result"><b>Результат:</b> меньше информационного хаоса, больше времени на жизнь и бизнес.</div>
         </article>
 
-        <article class="product tilt">
+        <article class="product tilt reveal">
           <span class="tag">Цифровой сотрудник</span>
           <h3>Корпоративный эксперт</h3>
           <p class="pitch">Вся экспертиза компании в одном диалоге.</p>
@@ -703,7 +723,7 @@
           </div>
           <div class="result"><b>Результат:</b> меньше отвлечений опытных сотрудников и быстрее адаптация новых.</div>
         </article>
-        <article class="product tilt">
+        <article class="product tilt reveal">
           <span class="tag">Автоматизация бизнеса</span>
           <h3>Цифровая служба поддержки</h3>
           <p class="pitch">Клиентам больше не нужно ждать ответа.</p>
@@ -735,25 +755,25 @@
 
   <section class="section" id="process">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Как мы работаем</div>
         <h2>Процесс взаимодействия</h2>
         <p>Три шага от первого аудита до постоянной цифровой командым.</p>
       </div>
       <div class="steps">
-        <article class="step tilt">
+        <article class="step tilt reveal">
           <span class="num">01</span>
           <h3>AI-аудит процессов</h3>
           <p>Анализируем бизнес и даём конкретные рекомендации, где внедрение ИИ даст наибольший эффект.</p>
           <p class="goal"><strong>Цель:</strong> понять, где ИИ даст эффект, и выбрать 1–2 приоритетных цифровых сотрудника.</p>
         </article>
-        <article class="step tilt">
+        <article class="step tilt reveal">
           <span class="num">02</span>
           <h3>Работающий цифровой сотрудник</h3>
           <p>Создаём цифрового сотрудника для одного согласованного процесса — обученного и готового к работе.</p>
           <p class="goal"><strong>Цель:</strong> сократить время ручной работы, количество ошибок и операционные затраты.</p>
         </article>
-        <article class="step tilt">
+        <article class="step tilt reveal">
           <span class="num">03</span>
           <h3>Цифровая команда</h3>
           <p>Расширяем штат цифровых сотрудников, обеспечиваем стабильную работу и развитие.</p>
@@ -765,13 +785,13 @@
 
   <section class="section" id="method">
     <div class="wrap method">
-      <div class="method-aside">
+      <div class="method-aside reveal">
         <div class="eyebrow">Методология</div>
         <h2>Сотрудник начинается с должностной инструкции</h2>
         <p style="margin-top:1rem;">Прежде чем внедрять ИИ, мы определяем, какую работу он должен выполнять, какими знаниями обладать, какие решения принимать и за какой результат отвечать. Так появляется персональная должностная инструкция цифрового сотрудника.</p>
         <p style="margin-top:1rem;"><strong>Сначала проектируем. Затем создаём, обучаем и выводим на работу.</strong></p>
       </div>
-      <ul class="method-list">
+      <ul class="method-list reveal">
         <li>Чёткое описание цифровой должности</li>
         <li>Перечень функций и обязанностей</li>
         <li>Требования к знаниям и компетенциям</li>
@@ -786,39 +806,39 @@
 
   <section class="section" id="levels">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Уровни автономности</div>
         <h2>Пять уровней самостоятельности сотрудника</h2>
         <p>От консультанта до координатора. Уровень определяет, насколько цифровой сотрудник действует сам.</p>
       </div>
       <div class="levels-scale">
-        <article class="level tilt">
+        <article class="level tilt reveal">
           <span class="badge">L1</span>
           <h3>Консультант</h3>
           <p>Отвечает на вопросы и предоставляет информацию.</p>
         </article>
-        <article class="level tilt">
+        <article class="level tilt reveal">
           <span class="badge">L2</span>
           <h3>Ассистент</h3>
           <p>Готовит документы, рекомендации и решения по запросу человека.</p>
         </article>
-        <article class="level tilt">
+        <article class="level tilt reveal">
           <span class="badge">L3</span>
           <h3>Исполнитель</h3>
           <p>Выполняет утверждённые операции в бизнес-системах.</p>
         </article>
-        <article class="level tilt">
+        <article class="level tilt reveal">
           <span class="badge">L4</span>
           <h3>Автономный сотрудник</h3>
           <p>Самостоятельно выполняет рабочие сценарии в пределах полномочий.</p>
         </article>
-        <article class="level tilt">
+        <article class="level tilt reveal">
           <span class="badge">L5</span>
           <h3>Цифровой координатор</h3>
           <p>Координирует работу нескольких ИИ-агентов и бизнес-процессов.</p>
         </article>
       </div>
-      <div class="levels-note">
+      <div class="levels-note reveal">
         Уровень автономности <strong>закрепляется в должностной инструкции</strong>. Технические права доступа реально обеспечивают установленные ограничения — а не только описывают их в промпте.
       </div>
     </div>
@@ -826,7 +846,7 @@
 
   <section class="section" id="contact">
     <div class="wrap">
-      <div class="contact-card tilt">
+      <div class="contact-card tilt reveal">
         <div>
           <div class="eyebrow">Контакты</div>
           <h2 style="margin:0.8rem 0 0.9rem;">Как связаться</h2>
@@ -895,8 +915,32 @@
       });
     }
 
-    // 3D-наклон карточек при наведении
+    // Появление блоков при прокрутке
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) {
+        // ступенчатая задержка внутри группы «соседей»
+        var i = 0, s = el.previousElementSibling;
+        while (s) {
+          if (s.classList.contains('reveal')) i++;
+          s = s.previousElementSibling;
+        }
+        el.style.setProperty('--rd', Math.min(i * 0.08, 0.32) + 's');
+        revealObserver.observe(el);
+      });
+    }
+
+    // 3D-наклон карточек при наведении
     if (!reduceMotion) {
       document.querySelectorAll('.tilt').forEach(function (el) {
         el.addEventListener('mousemove', function (e) {
