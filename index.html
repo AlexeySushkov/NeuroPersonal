@@ -403,6 +403,45 @@
   }
   .level h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
   .level p { font-size: 0.98rem; }
+  /* Линия прогресса и загорающиеся бейджи: запускаются классом .play,
+     который ставит IntersectionObserver при появлении шкалы в экране. */
+  .levels-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(72, 219, 165, 0.18),
+      var(--accent) 80%,
+      #eafff6);
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  .levels-scale.play .levels-scan {
+    opacity: 1;
+    animation: levels-scan 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  @keyframes levels-scan {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  .level .badge {
+    transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .levels-scale.play .level .badge {
+    color: #eafff6;
+    background: rgba(72, 219, 165, 0.22);
+    border-color: var(--line-accent);
+    box-shadow: 0 0 18px rgba(72, 219, 165, 0.45);
+  }
+  .levels-scale.play .level:nth-child(1) .badge { transition-delay: 0.15s; }
+  .levels-scale.play .level:nth-child(2) .badge { transition-delay: 0.45s; }
+  .levels-scale.play .level:nth-child(3) .badge { transition-delay: 0.75s; }
+  .levels-scale.play .level:nth-child(4) .badge { transition-delay: 1.05s; }
+  .levels-scale.play .level:nth-child(5) .badge { transition-delay: 1.3s; }
   .levels-note {
     margin-top: 1.2rem;
     padding: 1.15rem 1.35rem;
@@ -577,6 +616,7 @@
     .levels-scale { grid-template-columns: 1fr; }
     .level { border-right: 0; border-bottom: 1px solid var(--line); }
     .level:last-child { border-bottom: 0; }
+    .levels-scan { display: none; }
   }
   @media (max-width: 640px) {
     .method-list { grid-template-columns: 1fr; }
@@ -602,6 +642,7 @@
     .tilt { will-change: auto; }
     .hero-pulse { display: none; }
     .js .reveal { opacity: 1; translate: none; }
+    .levels-scan { display: none; }
   }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -812,6 +853,7 @@
         <p>От консультанта до координатора. Уровень определяет, насколько цифровой сотрудник действует сам.</p>
       </div>
       <div class="levels-scale">
+        <div class="levels-scan" aria-hidden="true"></div>
         <article class="level tilt reveal">
           <span class="badge">L1</span>
           <h3>Консультант</h3>
@@ -938,6 +980,24 @@
         el.style.setProperty('--rd', Math.min(i * 0.08, 0.32) + 's');
         revealObserver.observe(el);
       });
+    }
+
+    // Запуск анимации шкалы L1–L5, когда она появляется в экране
+    var levelsScale = document.querySelector('.levels-scale');
+    if (levelsScale) {
+      var playLevels = function () { levelsScale.classList.add('play'); };
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        playLevels();
+      } else {
+        var levelsObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            playLevels();
+            levelsObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.35 });
+        levelsObserver.observe(levelsScale);
+      }
     }
 
     // 3D-наклон карточек при наведении
